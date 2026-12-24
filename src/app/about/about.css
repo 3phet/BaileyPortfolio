@@ -1,0 +1,26 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 6vw, 96px);
+  align-items: end;
+  padding: var(--view-pad);
+}
+img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  max-height: 78svh;
+}
+p {
+  font-size: clamp(18px, 1.7vw, 23px);
+  max-width: 34em;
+  margin: 20px 0;
+}
+dl {
+  margin-top: 32px;
+}
+@media (max-width: 640px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

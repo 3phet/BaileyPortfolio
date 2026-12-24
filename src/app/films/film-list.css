@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  padding: var(--view-pad);
+}
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  display: block;
+}
+li img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+strong {
+  display: block;
+  font-size: calc(clamp(27px, 3vw, 40px) * var(--k));
+  margin-top: 14px;
+}
+a:hover strong {
+  color: var(--hot);
+}
+.backdrop {
+  display: none;
+}
+
+/* Grid */
+:host([data-layout='grid']) ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px) clamp(14px, 2vw, 28px);
+}
+:host([data-layout='grid']) li:first-child {
+  grid-column: 1/-1;
+}
+
+/* Film strip */
+:host([data-layout='reel']) {
+  padding-inline: 0;
+  margin-block: auto;
+}
+:host([data-layout='reel']) ol {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: clamp(10px, 1.5vw, 20px);
+  padding: 4px var(--pad) 20px;
+  scroll-padding-inline: var(--pad);
+}
+:host([data-layout='reel']) li {
+  flex: none;
+  width: min(78vw, calc((100svh - 300px) * 16 / 9), 1100px);
+  min-width: 270px;
+  scroll-snap-align: start;
+}
+
+/* Full screen: the still of the film you point at fills the window behind the titles */
+@media (min-width: 641px) {
+  :host([data-layout='room']) {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 96px;
+  }
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+  }
+  .backdrop img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.45s;
+  }
+  .backdrop img.on {
+    opacity: 1;
+  }
+  .backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(#0007, transparent 22%),
+      linear-gradient(75deg, #000b, #0004 55%, transparent 80%);
+  }
+  :host([data-layout='room']) ol {
+    position: relative;
+  }
+  :host([data-layout='room']) li img {
+    display: none;
+  }
+  :host([data-layout='room']) a {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 3px 0;
+  }
+  :host([data-layout='room']) strong {
+    margin: 0;
+    font-size: calc(min(clamp(36px, 6.2vw, 92px), 9.5svh) * var(--k));
+    line-height: 0.98;
+    color: #fffa;
+    transition: color 0.2s;
+  }
+  :host([data-layout='room']) .on strong {
+    color: #fff;
+  }
+  :host([data-layout='room']) span {
+    opacity: 0;
+    text-shadow: 0 0 10px #000;
+  }
+  :host([data-layout='room']) .on span {
+    opacity: 1;
+  }
+}
+@media (max-width: 640px) {
+  :host([data-layout='room']) ol,
+  :host([data-layout='grid']) ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}

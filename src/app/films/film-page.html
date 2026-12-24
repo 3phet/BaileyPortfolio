@@ -1,0 +1,29 @@
+@if (found() && film(); as film) {
+  <app-youtube-player [url]="film.youtube" [poster]="still(film)" />
+
+  <div class="info">
+    <div>
+      <h1>{{ film.title }}</h1>
+      <p class="facts">{{ film.kind }}, {{ film.year }}, {{ film.length }}</p>
+    </div>
+    <div>
+      <p>{{ film.about }}</p>
+      <dl>
+        @for (credit of film.credits; track credit.role) {
+          <div>
+            <dt>{{ credit.role }}</dt>
+            <dd>{{ credit.name }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+    <a class="next" [routerLink]="['/films', next().slug]" (pointerenter)="warmNext()">
+      <img [src]="still(next())" alt="" width="1600" height="900" />
+      <span>Next film</span>
+      <strong>{{ next().title }}</strong>
+    </a>
+  </div>
+} @else {
+  <h1>Film not found</h1>
+  <p><a routerLink="/films">See all films</a></p>
+}

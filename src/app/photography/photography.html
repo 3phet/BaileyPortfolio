@@ -1,0 +1,17 @@
+<h1>Photography</h1>
+
+<div class="wall">
+  @for (photo of photos; track photo.src) {
+    <button [style.--r]="photo.width / photo.height" (click)="lightbox.open($index)">
+      <img
+        [src]="photo.src"
+        [alt]="photo.caption"
+        [attr.width]="photo.width"
+        [attr.height]="photo.height"
+        [attr.loading]="$index < 4 ? 'eager' : 'lazy'"
+      />
+    </button>
+  }
+</div>
+
+<app-lightbox #lightbox [photos]="photos" />

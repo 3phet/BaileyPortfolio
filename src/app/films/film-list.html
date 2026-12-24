@@ -1,0 +1,32 @@
+<h1 class="visually-hidden">Films</h1>
+
+@if (look.choices().films === 'room') {
+  <div class="backdrop" aria-hidden="true">
+    @for (film of films; track film.slug) {
+      <img [src]="still(film)" alt="" [class.on]="film === featured()" />
+    }
+  </div>
+}
+
+<ol>
+  @for (film of films; track film.slug) {
+    <li>
+      <a
+        [routerLink]="['/films', film.slug]"
+        [class.on]="film === featured()"
+        (pointerenter)="feature(film)"
+        (focus)="feature(film)"
+      >
+        <img
+          [src]="still(film)"
+          alt=""
+          [attr.loading]="$first ? 'eager' : 'lazy'"
+          width="1600"
+          height="900"
+        />
+        <strong>{{ film.title }}</strong>
+        <span>{{ film.kind }}, {{ film.year }}, {{ film.length }}</span>
+      </a>
+    </li>
+  }
+</ol>

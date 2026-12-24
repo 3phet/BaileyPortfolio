@@ -1,0 +1,22 @@
+<img [src]="about.portrait" [alt]="about.portraitAlt" />
+
+<div>
+  <h1>{{ about.heading }}</h1>
+  @for (paragraph of about.paragraphs; track $index) {
+    <p>{{ paragraph }}</p>
+  }
+  <dl>
+    @for (line of about.contact; track line.label) {
+      <div>
+        <dt>{{ line.label }}</dt>
+        <dd>
+          @if (line.href) {
+            <a [href]="line.href">{{ line.text }}</a>
+          } @else {
+            {{ line.text }}
+          }
+        </dd>
+      </div>
+    }
+  </dl>
+</div>

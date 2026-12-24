@@ -1,0 +1,20 @@
+<header>
+  <a class="mark" routerLink="/films">{{ content.name }}</a>
+  <nav aria-label="Main">
+    <a routerLink="/films" routerLinkActive="active" ariaCurrentWhenActive="page">Films</a>
+    <a routerLink="/photography" routerLinkActive="active" ariaCurrentWhenActive="page"
+      >Photography</a
+    >
+    <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>{{ content.name }}. {{ content.notice }}</footer>
+
+@if (content.showLookPanel) {
+  <app-look-panel />
+}

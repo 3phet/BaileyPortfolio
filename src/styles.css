@@ -1,0 +1,163 @@
+/* Site-wide look. Each component keeps its own styles in the .css file beside it. */
+
+/* COLOURS: bg = ground, ink = text, hot = accent, on-hot = text on the accent */
+:root,
+[data-colour='velvet'] {
+  --bg: #3d0813;
+  --ink: #ffe9e4;
+  --hot: #ff6b57;
+  --on-hot: #2b0009;
+  color-scheme: dark;
+}
+[data-colour='blackout'] {
+  --bg: #0d0d0e;
+  --ink: #f4f3f1;
+  --hot: #f4f3f1;
+  --on-hot: #0d0d0e;
+  color-scheme: dark;
+}
+[data-colour='white'] {
+  --bg: #fff;
+  --ink: #141414;
+  --hot: #d8002b;
+  --on-hot: #fff;
+  color-scheme: light;
+}
+[data-colour='blueprint'] {
+  --bg: #0e3a61;
+  --ink: #eaf5fb;
+  --hot: #ffe35a;
+  --on-hot: #0b2b48;
+  color-scheme: dark;
+}
+
+/* LETTERING: big = titles, text = everything else, k = title size multiplier */
+:root,
+[data-lettering='credits'] {
+  --big: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --text: 'Sofia Sans', system-ui, sans-serif;
+  --w: 700;
+  --k: 1.3;
+  --case: uppercase;
+  --track: -0.005em;
+}
+[data-lettering='titlecard'] {
+  --big: 'Bodoni Moda', Didot, Georgia, serif;
+  --text: Figtree, system-ui, sans-serif;
+  --w: 500;
+  --k: 0.95;
+  --case: none;
+  --track: -0.02em;
+}
+[data-lettering='festival'] {
+  --big: 'Familjen Grotesk', system-ui, sans-serif;
+  --text: 'Familjen Grotesk', system-ui, sans-serif;
+  --w: 700;
+  --k: 1;
+  --case: none;
+  --track: -0.03em;
+}
+[data-lettering='wide'] {
+  --big: Syne, system-ui, sans-serif;
+  --text: Syne, system-ui, sans-serif;
+  --w: 800;
+  --k: 0.82;
+  --case: none;
+  --track: -0.03em;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+:root {
+  --pad: clamp(16px, 3.5vw, 56px);
+  --view-pad: clamp(12px, 2vw, 28px) var(--pad) clamp(40px, 6vw, 88px);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 var(--text);
+  overflow-x: clip;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+h1,
+strong,
+.mark {
+  font-family: var(--big);
+  font-weight: var(--w);
+  text-transform: var(--case);
+  letter-spacing: var(--track);
+  line-height: 0.95;
+}
+h1 {
+  margin: 0;
+  font-size: calc(clamp(38px, 6vw, 76px) * var(--k));
+  overflow-wrap: break-word;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 3px;
+}
+dl {
+  margin: 0;
+}
+dl div {
+  display: flex;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+}
+dt {
+  flex: 0 0 90px;
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* When a still fills the window, the header and footer sit on top of it in white. */
+@media (min-width: 641px) {
+  body:has(app-film-list[data-layout='room']) {
+    --ink: #fff;
+  }
+  body:has(app-film-list[data-layout='room']) footer {
+    position: relative;
+    margin-top: -64px;
+    padding: 0 220px 28px var(--pad);
+    text-shadow: 0 0 10px #000;
+  }
+}
+/* The look panel would cover the full screen button on a film's page. */
+body:has(app-youtube-player) app-look-panel {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

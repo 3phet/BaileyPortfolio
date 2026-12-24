@@ -1,0 +1,104 @@
+:host {
+  display: block;
+}
+.stage {
+  width: min(100%, calc((100svh - 290px) * 16 / 9));
+  min-width: min(100%, 480px);
+  margin: auto;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.screen {
+  aspect-ratio: 16/9;
+  background: #000 center/cover;
+}
+/* YouTube creates its frame itself, so ::ng-deep is needed to reach it. */
+.screen ::ng-deep iframe {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.screen.live ::ng-deep iframe {
+  display: block;
+}
+.stage:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+.stage:fullscreen .screen {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  width: 44px;
+  flex: none;
+  padding: 11px;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  display: block;
+}
+.line path {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill-opacity: 0.35;
+}
+input {
+  appearance: none;
+  background: none;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+  flex: 1;
+}
+#volume {
+  flex: 0 1 90px;
+}
+input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, #fff var(--fill, 0%), #fff5 0);
+}
+input::-moz-range-track {
+  height: 4px;
+  background: linear-gradient(90deg, #fff var(--fill, 0%), #fff5 0);
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  margin-top: -6px;
+}
+input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+p {
+  min-height: 1.55em;
+  margin: 14px var(--pad) clamp(18px, 3vw, 36px);
+  text-align: center;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  #volume {
+    display: none;
+  }
+}

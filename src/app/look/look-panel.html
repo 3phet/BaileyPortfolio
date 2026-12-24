@@ -1,0 +1,24 @@
+<details>
+  <summary>Direct the look</summary>
+  <div class="body">
+    @for (group of groups; track group) {
+      <fieldset>
+        <legend>{{ options[group].label }}</legend>
+        @for (option of options[group].values | keyvalue: asWritten; track option.key) {
+          <label>
+            <input
+              type="radio"
+              [name]="group"
+              [value]="option.key"
+              [checked]="look.choices()[group] === option.key"
+              (change)="choose(group, option.key)"
+            />
+            <span>{{ option.value }}</span>
+          </label>
+        }
+      </fieldset>
+    }
+    <button (click)="copy()">Copy my choices</button>
+    <output>{{ copied() }}</output>
+  </div>
+</details>

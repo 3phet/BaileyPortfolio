@@ -1,0 +1,16 @@
+<dialog
+  #dialog
+  aria-label="Photograph"
+  (keydown.arrowLeft)="step(-1)"
+  (keydown.arrowRight)="step(1)"
+>
+  @if (photo(); as photo) {
+    <img [src]="photo.src" [alt]="photo.caption" />
+    <div>
+      <span>{{ photo.caption }}</span>
+      <button (click)="step(-1)">Previous</button>
+      <button (click)="step(1)">Next</button>
+      <button (click)="close()">Close</button>
+    </div>
+  }
+</dialog>
