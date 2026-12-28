@@ -1,0 +1,67 @@
+<div class="stage" #stage>
+  <div
+    class="screen"
+    #screen
+    [class.live]="live()"
+    [style.background-image]="'url(' + poster() + ')'"
+  ></div>
+
+  @if (live() && ownControls) {
+    <div class="bar">
+      <button (click)="togglePlay()" [attr.aria-label]="playing() ? 'Pause' : 'Play'">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          @if (playing()) {
+            <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+          } @else {
+            <path d="M7 4v16l13-8z" />
+          }
+        </svg>
+      </button>
+      <span>{{ time() | clock }}</span>
+      <input
+        id="seek"
+        type="range"
+        min="0"
+        step="any"
+        aria-label="Position in film"
+        [max]="duration() || 1"
+        [value]="time()"
+        [style.--fill]="progress() + '%'"
+        (input)="previewSeek($event)"
+        (change)="seek($event)"
+      />
+      <span>{{ duration() | clock }}</span>
+      <button (click)="toggleMute()" [attr.aria-label]="muted() ? 'Unmute' : 'Mute'">
+        <svg class="line" viewBox="0 0 24 24" aria-hidden="true">
+          @if (muted()) {
+            <path d="M3 9v6h4l6 5V4L7 9zM16 9l6 6M22 9l-6 6" />
+          } @else {
+            <path d="M3 9v6h4l6 5V4L7 9zM16 8a5 5 0 0 1 0 8M18.5 5a9 9 0 0 1 0 14" />
+          }
+        </svg>
+      </button>
+      <input
+        id="volume"
+        type="range"
+        min="0"
+        max="100"
+        aria-label="Volume"
+        [value]="volume()"
+        [style.--fill]="volume() + '%'"
+        (input)="setVolume($event)"
+      />
+      <button (click)="toggleFullScreen()" aria-label="Full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9V3h6v2H5v4zM15 3h6v6h-2V5h-4zM21 15v6h-6v-2h4v-4zM9 21H3v-6h2v4h4z" />
+        </svg>
+      </button>
+    </div>
+  }
+</div>
+
+<p role="status">
+  {{ message() }}
+  @if (offerLink() && link()) {
+    <a [href]="link()">Watch on YouTube</a>
+  }
+</p>
